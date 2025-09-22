@@ -1,0 +1,296 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayCards = [
+  {
+    title: 'KeyCap',
+    repo: 'https://github.com/20essentials/project-000-896',
+    localImage: '/assets/n896.avif',
+    id: '001'
+  },
+  {
+    title: 'Pattern VI',
+    repo: 'https://github.com/20essentials/project-000-887',
+    localImage: '/assets/n887.avif',
+    id: '002'
+  },
+  {
+    title: 'Cerrin',
+    repo: 'https://github.com/20essentials/project-000-910',
+    localImage: '/assets/n910.avif',
+    id: '003'
+  },
+  {
+    title: 'Randal',
+    repo: 'https://github.com/20essentials/project-000-917',
+    localImage: '/assets/n917.avif',
+    id: '004'
+  },
+  {
+    title: 'Band Elastic',
+    repo: 'https://github.com/20essentials/project-000-857',
+    localImage: '/assets/n857.avif',
+    id: '005'
+  },
+  {
+    title: 'Loader',
+    repo: 'https://github.com/20essentials/project-000-878',
+    localImage: '/assets/n878.avif',
+    id: '006'
+  },
+  {
+    title: 'Bod',
+    repo: 'https://github.com/20essentials/project-000-923',
+    localImage: '/assets/n923.avif',
+    id: '007'
+  },
+  {
+    title: 'Girador',
+    repo: 'https://github.com/20essentials/project-000-868',
+    localImage: '/assets/n868.avif',
+    id: '008'
+  },
+  {
+    title: 'view + clip-path',
+    repo: 'https://github.com/20essentials/project-000-879',
+    localImage: '/assets/n879.avif',
+    id: '009'
+  },
+  {
+    title: 'Ryu',
+    repo: 'https://github.com/20essentials/project-000-882',
+    localImage: '/assets/n882.avif',
+    id: '010'
+  },
+  {
+    title: 'Shoti',
+    repo: 'https://github.com/20essentials/project-000-889',
+    localImage: '/assets/n889.avif',
+    id: '011'
+  },
+  {
+    title: 'Lut',
+    repo: 'https://github.com/20essentials/project-000-898',
+    localImage: '/assets/n898.avif',
+    id: '012'
+  },
+  {
+    title: 'Stars',
+    repo: 'https://github.com/20essentials/project-000-912',
+    localImage: '/assets/n912.avif',
+    id: '013'
+  },
+  {
+    title: 'Limbo',
+    repo: 'https://github.com/20essentials/project-000-918',
+    localImage: '/assets/n918.avif',
+    id: '014'
+  },
+  {
+    title: 'Card in 3D',
+    repo: 'https://github.com/20essentials/project-000-935',
+    localImage: '/assets/n935.avif',
+    id: '015'
+  },
+  {
+    title: 'Revert',
+    repo: 'https://github.com/20essentials/project-000-924',
+    localImage: '/assets/n924.avif',
+    id: '016'
+  },
+  {
+    title: 'View Transitions',
+    repo: 'https://github.com/20essentials/project-000-925',
+    localImage: '/assets/n925.avif',
+    id: '017'
+  },
+  {
+    title: 'Lander',
+    repo: 'https://github.com/20essentials/project-000-919',
+    localImage: '/assets/n919.avif',
+    id: '018'
+  },
+  {
+    title: 'Videl',
+    repo: 'https://github.com/20essentials/project-000-913',
+    localImage: '/assets/n913.avif',
+    id: '019'
+  },
+  {
+    title: 'Rander',
+    repo: 'https://github.com/20essentials/project-000-901',
+    localImage: '/assets/n901.avif',
+    id: '020'
+  }
+];
+---
+
+<section class='body'>
+  <div class='c-exp-gallery__slider js-experience-slider'>
+    <div class='c-exp-gallery__inner js-experience-slider__inner'>
+      <div class='c-exp-gallery__content js-experience-slider__content'>
+        {
+          arrayCards.map(({ id, localImage, repo, title }) => (
+            <div
+              data-anchor={repo}
+              class='c-exp-gallery-slide js-experience-slide'
+              title={title}
+            >
+              <div class='c-exp-gallery-slide__proxy' />
+              <figure class='c-exp-gallery-slide__img'>
+                <img draggable='false' src={baseUrl(localImage)} alt={title} />
+              </figure>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class='proxy'></div>
+  </div>
+</section>
+<style is:global>
+  .c-exp-gallery__slider {
+    position: relative;
+  }
+
+  .js-experience-slide {
+    border: 0.1vmax solid white;
+    width: fit-content;
+  }
+
+  .proxy {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  .body {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    height: 100vh;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .c-exp-gallery {
+    padding-bottom: calc(500 * (100vw / 1440));
+  }
+
+  .c-exp-gallery__slider {
+    width: 100vw;
+  }
+  .c-exp-gallery__inner {
+    white-space: nowrap;
+  }
+  .c-exp-gallery-slide {
+    display: inline-block;
+    position: relative;
+    margin: 0 calc(60 * (100vw / 1440));
+  }
+  .c-exp-gallery-slide__img {
+    width: 50vw;
+  }
+  .c-exp-gallery-slide__content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding-top: calc(35 * (100vw / 1440));
+  }
+</style>
+
+<script>
+  //@ts-nocheck
+  import { gsap } from 'gsap';
+  import { Draggable } from 'gsap/Draggable';
+  import { InertiaPlugin } from 'gsap/InertiaPlugin';
+
+  gsap.registerPlugin(Draggable, InertiaPlugin);
+
+  const container = document.querySelector(
+    '.js-experience-slider'
+  ) as HTMLElement;
+  if (!container) throw new Error('No se encontró el slider');
+
+  const proxy = container.querySelector('.proxy') as HTMLElement;
+  const slider = container.querySelector(
+    '.js-experience-slider__inner'
+  ) as HTMLElement;
+  const slides = Array.from(container.querySelectorAll('.js-experience-slide'));
+
+  let pressedTop = false;
+
+  const setBounds = () => {
+    const sliderWidth = slides[0].offsetWidth * slides.length;
+    gsap.set([slider, proxy], {
+      width: sliderWidth,
+      x: 0,
+      skewType: 'simple'
+    });
+  };
+  setBounds();
+  window.addEventListener('resize', setBounds);
+
+  // Crear Draggable
+  Draggable.create(proxy, {
+    type: 'x',
+    inertia: true,
+    edgeResistance: 0.75,
+    bounds: container,
+
+    onClick(this: Draggable, e: PointerEvent) {
+      const slidesArray = Array.from(slides); // tu NodeList de slides
+      const cursorX = e.clientX;
+      const cursorY = e.clientY;
+
+      // encontrar el slide cuyo rect contiene el cursor
+      const slide = slidesArray.find(slide => {
+        const rect = slide.getBoundingClientRect();
+        return (
+          cursorX >= rect.left &&
+          cursorX <= rect.right &&
+          cursorY >= rect.top &&
+          cursorY <= rect.bottom
+        );
+      });
+
+      if (slide) {
+        const anchor = slide.dataset.anchor;
+        if (anchor) window.open(anchor, '_blank');
+      }
+    },
+
+    onPress(this: any, e: PointerEvent) {
+      const bounds = (this.target as HTMLElement).getBoundingClientRect();
+      pressedTop = e.clientY < bounds.y + bounds.height / 2;
+      this.offset = this.x - gsap.getProperty(slider, 'x');
+      gsap.killTweensOf(slider);
+      gsap.set(slider, { skewX: 0 });
+    },
+
+    onDrag(this: any) {
+      const velocity = (InertiaPlugin as any).getVelocity(this.target, 'x') ?? 0;
+      const skew =
+        Math.max(-20, Math.min(20, velocity / 150)) * (pressedTop ? -1 : 1);
+
+      gsap.set(slider, {
+        x: this.x - (this.offset ?? 0),
+        skewX: skew
+      });
+    },
+
+    onRelease(this: any) {
+      gsap.to(slider, { skewX: 0, duration: 0.3, ease: 'power1.out' });
+    }
+  });
+</script>

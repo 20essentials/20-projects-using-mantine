@@ -1,0 +1,114 @@
+---
+import { baseUrl } from '@/utils/functions';
+const logo = baseUrl('/assets/mantine.svg');
+---
+
+<div class='scene'>
+  <div class='layeredText'>
+    <span>20 Projects Using Mantine</span>
+    <div class='layers' aria-hidden='true'>
+      <div class='layer' style='--i: 1;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 2;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 3;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 4;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 5;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 6;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 7;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 8;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 9;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 10;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 11;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 12;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 13;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 14;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 15;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 16;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 17;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 18;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 19;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 20;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 21;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 22;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 23;'>20 Projects Using Mantine</div>
+      <div class='layer' style='--i: 24;'>20 Projects Using Mantine</div>
+    </div>
+  </div>
+  <img src={logo} alt='Logo' class="am-logo" />
+</div>
+
+<style>
+  @font-face {
+    font-family: 'Kablammo';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/assets/kablammo.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+      U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  .am-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5vmax;
+    bottom: -6.5vmax;
+  }
+
+  .scene {
+    perspective: 56.08vmax;
+
+    * {
+      transform-style: preserve-3d;
+      font-size: 3vmax;
+    }
+  }
+
+  .layeredText {
+    --layers-count: 24;
+    --layer-offset: 0.14vmax;
+
+    position: relative;
+    font-family: 'Kablammo', system-ui;
+    transform: rotateX(30deg);
+
+    span {
+      color: transparent;
+      text-shadow: 0 0 0.1vmax #003;
+    }
+
+    .layers,
+    .layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .layer {
+      --n: calc(var(--i) / var(--layers-count));
+
+      font-variation-settings: 'MORF' calc(var(--n) * 60);
+      transform: translateZ(calc(var(--i) * var(--layer-offset)));
+      color: hsl(200 30% calc(var(--n) * 100%));
+      animation: morf 4s calc(var(--n) * -1s) infinite linear alternate;
+    }
+  }
+
+  @keyframes wobble {
+    from {
+      transform: rotate(0deg) rotateX(10deg) rotate(360deg);
+    }
+    to {
+      transform: rotate(360deg) rotateX(10deg) rotate(0deg);
+    }
+  }
+
+  @keyframes morf {
+    from {
+      font-variation-settings: 'MORF' 0;
+    }
+    to {
+      font-variation-settings: 'MORF' 60;
+    }
+  }
+</style>
